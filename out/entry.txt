@@ -1,1 +1,1 @@
-Bug: the "Are you sure?" dialog did not stop me, and I was not sure
+Bug: "Are you sure?" did not stop me, and I was not sure
