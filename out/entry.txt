@@ -1,1 +1,1 @@
-Bug: Undo button doesn't recover the three hours of work I never saved
+Bug: the "Are you sure?" dialog did not stop me, and I was not sure
