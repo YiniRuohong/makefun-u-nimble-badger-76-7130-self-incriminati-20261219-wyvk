@@ -1,8 +1,9 @@
 #!/usr/bin/env node
 // Builds the entry artifact from the sentence and the module pieces.
+// Writes the validated sentence plus one trailing newline to the path in
+// MAKEFUN_OUTPUT (default /output/entry.txt), creating parent directories.
 import { mkdir, writeFile } from "node:fs/promises";
 import { dirname } from "node:path";
-import { pathToFileURL } from "node:url";
 import { SENTENCE } from "./sentence.ts";
 import { validateSentence } from "./validate.ts";
 import { describeSentence } from "./describe.ts";
@@ -23,6 +24,7 @@ export async function main(): Promise<void> {
   console.log(formatCount(sentence.length));
 }
 
-if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  await main();
-}
+main().catch((error) => {
+  console.error(error instanceof Error ? error.message : error);
+  process.exit(1);
+});
